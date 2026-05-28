@@ -1,0 +1,56 @@
+{
+  "name": "prisma-squash",
+  "version": "0.1.0",
+  "description": "Squash Prisma migrations into a single baseline — supports all Prisma databases and multi-schema PostgreSQL",
+  "keywords": [
+    "prisma",
+    "migrations",
+    "squash",
+    "baseline",
+    "postgresql",
+    "mysql",
+    "sqlite",
+    "database"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "prisma-squash": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "vitest": {
+    "environment": "node"
+  },
+  "dependencies": {
+    "commander": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0",
+    "vitest": "^4.1.7"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "prisma": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "prisma": {
+      "optional": false
+    }
+  }
+}
